@@ -5672,7 +5672,9 @@ void MqttPubSub (uint8_t blenum) {
 	strcat(bufd,"/");
 	strcat(bufd,ptr->tBLEAddr);
 	if (!fcommtp) strcat(bufd,"/rsp");
-	strcat(bufd,"/power\",\"unit_of_meas\":\"\x25\",\"avty\":[{\"t\":\"");
+	strcat(bufd,"/power\",");
+	if (ptr->DEV_TYP == 11) strcat(bufd,"\"min\":\"0\",\"max\":\"100\",\"step\":\"25\",\"mode\":\"slider\",");
+	strcat(bufd,"\"unit_of_meas\":\"\x25\",\"avty\":[{\"t\":\"");
 	strcat(bufd,MQTT_BASE_TOPIC);
 	strcat(bufd,"/");
 	strcat(bufd,ptr->tBLEAddr);
@@ -15563,9 +15565,9 @@ bool m103sPon(uint8_t blenum, uint8_t pwr) {
 	ptr = &BleDevStA;
 	break;
 	}
-	if (pwr < 25) pwrc = 25;
-	else if (pwr < 50) pwrc = 50;
-	else if (pwr < 75) pwrc = 75;
+	if (pwr < 38) pwrc = 25;
+	else if (pwr < 63) pwrc = 50;
+	else if (pwr < 88) pwrc = 75;
 	uint8_t data[] = { 0, 0, pwrc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 	if (r4sCommand(blenum, 0x05, data, sizeof(data)) != 5) return false;
 	return ptr->notifyData[3] == 1;
